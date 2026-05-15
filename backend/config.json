@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "ALLFIT ",
+    "description": "Entrenamiento online + Plan alimenticio + Comunidad. Programa personalizado para hombres que quieren ganar masa muscular.",
+    "ogImage": "/public/images/1778800054179-oinvuwsuvxg.png"
+  },
+  "colors": {
+    "primary": "#1F2937",
+    "accent": "#2563EB",
+    "green": "#10B981",
+    "purple": "#8B5CF6",
+    "bgLight": "#ffffff",
+    "bgDark": "#0F172A",
+    "textSecondary": "#6B7280"
+  },
+  "navbar": {
+    "logo": "ALLFIT",
+    "links": [
+      {
+        "text": "Beneficios",
+        "href": "#valor"
+      },
+      {
+        "text": "Programa",
+        "href": "#pilares"
+      },
+      {
+        "text": "Resultados",
+        "href": "#testimonios"
+      }
+    ],
+    "ctaText": "Empezar ahora",
+    "ctaHref": "#formulario"
+  },
+  "hero": {
+    "badge": "Entrenamiento online",
+    "headline": "Aumentá tu masa muscular ",
+    "subheadline": "Entrenamiento online + Plan alimenticio + Comunidad de apoyo. ",
+    "ctaText": "COMPLETÁ EL FORMULARIO",
+    "bgImage": "/public/images/1778800054179-oinvuwsuvxg.png",
+    "stats": [
+      {
+        "value": "5,000+",
+        "label": "Hombres transformados"
+      },
+      {
+        "value": "90 días",
+        "label": "Para ver resultados reales"
+      },
+      {
+        "value": "100%",
+        "label": "Garantía de resultados"
+      }
+    ]
+  },
+  "value": {
+    "label": "Por qué ALLFIT",
+    "title": "¿Por qué elegir ALLFIT?",
+    "subtitle": "No es otro programa genérico. Diseñamos cada aspecto para que logres resultados medibles y sostenibles.",
+    "items": [
+      {
+        "icon": "🎯",
+        "title": "Programa personalizado basado en tu nivel",
+        "description": "Evaluamos tu punto de partida y creamos un plan 100% adaptado a vos."
+      },
+      {
+        "icon": "📈",
+        "title": "Seguimiento semanal de progreso",
+        "description": "Chequeamos tus métricas cada semana y ajustamos el programa en tiempo real."
+      },
+      {
+        "icon": "👥",
+        "title": "Comunidad activa de 5,000+ hombres",
+        "description": "Rodeate de personas con los mismos objetivos. La motivación es clave."
+      },
+      {
+        "icon": "",
+        "title": "",
+        "description": ""
+      }
+    ]
+  },
+  "pillars": {
+    "label": "El programa completo",
+    "title": "Los 3 pilares de ALLFIT",
+    "subtitle": "Todo lo que necesitás en un solo lugar, sin excusas ni complicaciones.",
+    "items": [
+      {
+        "number": "01",
+        "color": "blue",
+        "title": "Entrenamientos Online",
+        "description": "Videotutoriales HD con ejercicios diseñados para hipertrofia. Rutinas de 45 minutos, 4-5 días por semana. Progresión programada semana a semana."
+      },
+      {
+        "number": "02",
+        "color": "green",
+        "title": "Planes Nutricionales",
+        "description": "Dietas personalizadas según tu peso, altura y objetivos. Recetas prácticas y fáciles de seguir. Macros calculados automáticamente."
+      },
+      {
+        "number": "03",
+        "color": "purple",
+        "title": "Comunidad Privada",
+        "description": "Grupo exclusivo en Telegram y Discord. Comparte tu progreso, resuelve dudas y motivate. Soporte 24/7 con coaches certificados."
+      }
+    ]
+  },
+  "form": {
+    "label": "Empezá hoy",
+    "title": "Comenzá tu transformación hoy",
+    "subtitle": "Completá el formulario y recibirás tu plan personalizado en menos de 24 horas.",
+    "submitText": "QUIERO MI PLAN PERSONALIZADO",
+    "successTitle": "¡Gracias por registrarte!",
+    "successMessage": "En menos de 24 horas recibirás tu plan personalizado. ¡Bienvenido a ALLFIT! 💪",
+    "fields": [
+      {
+        "id": "nombre",
+        "type": "text",
+        "label": "Nombre completo",
+        "placeholder": "Juan García",
+        "required": true
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "label": "Email",
+        "placeholder": "juan@email.com",
+        "required": true
+      },
+      {
+        "id": "edad",
+        "type": "number",
+        "label": "Edad",
+        "placeholder": "30",
+        "required": true,
+        "min": 25
+      },
+      {
+        "id": "experiencia",
+        "type": "select",
+        "label": "Experiencia en el gym",
+        "required": true,
+        "options": [
+          {
+            "value": "",
+            "label": "Seleccioná tu nivel"
+          },
+          {
+            "value": "principiante",
+            "label": "Principiante (menos de 1 año)"
+          },
+          {
+            "value": "intermedio",
+            "label": "Intermedio (1-3 años)"
+          },
+          {
+            "value": "avanzado",
+            "label": "Avanzado (más de 3 años)"
+          }
+        ]
+      },
+      {
+        "id": "objetivo",
+        "type": "select",
+        "label": "Objetivo principal",
+        "required": true,
+        "options": [
+          {
+            "value": "",
+            "label": "Seleccioná tu objetivo"
+          },
+          {
+            "value": "masa",
+            "label": "Ganar masa muscular"
+          },
+          {
+            "value": "grasa",
+            "label": "Perder grasa y mantener músculo"
+          },
+          {
+            "value": "fuerza",
+            "label": "Fuerza pura"
+          }
+        ]
+      },
+      {
+        "id": "telefono",
+        "type": "tel",
+        "label": "Teléfono / WhatsApp",
+        "placeholder": "+54 9 11 1234-5678",
+        "required": false
+      },
+      {
+        "id": "acepto",
+        "type": "checkbox",
+        "label": "Acepto recibir consejos, contenido exclusivo y ofertas de ALLFIT por email.",
+        "required": true
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Resultados reales",
+    "title": "Lo que dicen nuestros miembros",
+    "subtitle": "Más de 5,000 hombres ya transformaron su cuerpo con ALLFIT.",
+    "items": [
+      {
+        "avatar": "💪",
+        "name": "Martín R.",
+        "age": 31,
+        "result": "+8 kg de músculo en 90 días",
+        "text": "En 3 meses gané 8 kg de músculo limpio. El programa es muy estructurado y el seguimiento semanal hace toda la diferencia. No lo hubiera logrado solo.",
+        "rating": 5,
+        "avatarUrl": "/public/images/1778800054179-oinvuwsuvxg.png",
+        "beforeUrl": "/public/images/1778800054179-oinvuwsuvxg.png",
+        "afterUrl": "/public/images/1778800054179-oinvuwsuvxg.png"
+      },
+      {
+        "avatar": "🏋️",
+        "name": "Diego F.",
+        "age": 28,
+        "result": "-5% grasa corporal · +4 kg músculo",
+        "text": "Intenté mil programas antes y nunca vi resultados. Con ALLFIT el plan nutricional cambió todo. Bajé 5% de grasa y mantuve toda la masa muscular.",
+        "rating": 5,
+        "avatarUrl": "/public/images/1778800054179-oinvuwsuvxg.png",
+        "beforeUrl": "",
+        "afterUrl": ""
+      },
+      {
+        "avatar": "🔥",
+        "name": "Lucas M.",
+        "age": 35,
+        "result": "+6 kg de masa en 3 meses",
+        "text": "La comunidad es increíble. Siempre hay alguien para responder dudas y la motivación grupal es clave. Vale cada peso que invertí, sin dudas.",
+        "rating": 5,
+        "avatarUrl": "/public/images/1778800054179-oinvuwsuvxg.png",
+        "beforeUrl": "",
+        "afterUrl": ""
+      }
+    ]
+  },
+  "cta": {
+    "title": "¿Listo para transformarte?",
+    "subtitle": "Más de 5,000 hombres ya dieron el primer paso. Es tu turno.",
+    "buttonText": "COMPLETÁ EL FORMULARIO AHORA"
+  },
+  "social": {
+    "instagram": "#",
+    "youtube": "#",
+    "linkedin": "#",
+    "whatsapp": "",
+    "email": "allfit.asesorias@gmail.com"
+  },
+  "footer": {
+    "logo": "ALLFIT",
+    "tagline": "Entrenamiento online para hombres que quieren aumentar su masa muscular de forma inteligente y sostenida.",
+    "copyright": "© 2026 ALLFIT. Todos los derechos reservados."
+  },
+  "integrations": {
+    "zapierWebhookUrl": "",
+    "googleSheetId": "",
+    "googleAnalyticsId": ""
+  }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALLFIT — Panel de Administración</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+<!-- ══ LOGIN OVERLAY ══ -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">ALL<span>FIT</span> <small>Admin</small></div>
+    <h2>Iniciar sesión</h2>
+    <p class="login-sub">Ingresá tu contraseña de administrador</p>
+    <form id="login-form">
+      <div class="field-wrap">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <div id="login-error" class="login-error" style="display:none"></div>
+      <button type="submit" class="btn-primary full">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══ ADMIN LAYOUT ══ -->
+<div class="admin-layout" id="admin-layout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">ALL<span>FIT</span></div>
+      <button class="sidebar-close" id="sidebar-close">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-panel="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" data-panel="contenido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Contenido
+      </button>
+      <button class="nav-btn" data-panel="apariencia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        Apariencia
+      </button>
+      <button class="nav-btn" data-panel="imagenes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Imágenes
+      </button>
+      <button class="nav-btn" data-panel="formulario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Formulario
+      </button>
+      <button class="nav-btn" data-panel="configuracion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </button>
+      <button class="nav-btn" data-panel="respuestas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Respuestas
+      </button>
+    </nav>
+    <button class="logout-btn" id="logout-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Cerrar sesión
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+      <a href="/" target="_blank" class="view-site-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Ver sitio
+      </a>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ═══ PANEL: DASHBOARD ═══ -->
+    <section class="panel active" id="panel-dashboard">
+      <div class="panel-body">
+        <div class="stats-row" id="dash-stats"></div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>Últimas respuestas</h3>
+            <div id="dash-recent" class="table-wrap"><p class="empty-state">Cargando...</p></div>
+          </div>
+          <div class="dash-card">
+            <h3>Accesos rápidos</h3>
+            <div class="quick-links">
+              <button class="ql-btn" onclick="showPanel('respuestas')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Ver todas las respuestas
+              </button>
+              <button class="ql-btn" onclick="showPanel('contenido')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Editar textos
+              </button>
+              <button class="ql-btn" onclick="showPanel('apariencia')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                Cambiar colores
+              </button>
+              <a href="/" target="_blank" class="ql-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Ver landing page
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: CONTENIDO ═══ -->
+    <section class="panel" id="panel-contenido">
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button class="btn-primary" id="save-contenido">Guardar cambios</button>
+        </div>
+        <div class="accordion" id="contenido-accordion">
+          <!-- populated by admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: APARIENCIA ═══ -->
+    <section class="panel" id="panel-apariencia">
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button class="btn-primary" id="save-colors">Guardar colores</button>
+        </div>
+        <div class="colors-grid" id="colors-grid">
+          <!-- populated by admin.js -->
+        </div>
+        <div class="color-preview" id="color-preview">
+          <h4>Preview en tiempo real</h4>
+          <div class="preview-bar" id="preview-bar">
+            <span id="prev-logo">ALLFIT</span>
+            <button id="prev-cta" class="prev-btn">EMPEZAR</button>
+          </div>
+          <div class="preview-pills">
+            <span class="pill blue" id="prev-pill-accent">Entrenamiento</span>
+            <span class="pill green" id="prev-pill-green">Nutrición</span>
+            <span class="pill purple" id="prev-pill-purple">Comunidad</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: IMÁGENES ═══ -->
+    <section class="panel" id="panel-imagenes">
+      <div class="panel-body">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" style="display:none" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="48" height="48"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+          <p>Arrastrá una imagen aquí o <button type="button" class="link-btn" id="upload-trigger">hacé clic para subir</button></p>
+          <small>JPG, PNG, WEBP — Máx 5MB</small>
+        </div>
+        <div id="img-uploading" style="display:none" class="uploading-msg">Subiendo imagen...</div>
+        <h3 style="margin:32px 0 16px">Imágenes subidas</h3>
+        <div class="img-gallery" id="img-gallery">
+          <p class="empty-state">No hay imágenes subidas aún.</p>
+        </div>
+        <div class="info-box">
+          <strong>💡 Consejo:</strong> Para usar una imagen en el Hero, copiá la URL y pegála en
+          <em>Contenido → Hero → URL de imagen de fondo</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: FORMULARIO ═══ -->
+    <section class="panel" id="panel-formulario">
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button class="btn-primary" id="save-form-fields">Guardar campos</button>
+          <button class="btn-secondary" id="add-field-btn">+ Agregar campo</button>
+        </div>
+        <div class="form-meta" id="form-meta">
+          <!-- basic form labels, populated by admin.js -->
+        </div>
+        <h3 style="margin:24px 0 12px">Campos del formulario</h3>
+        <div id="fields-list" class="fields-list"></div>
+
+        <!-- Field editor modal -->
+        <div id="field-modal" class="modal" style="display:none">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h3 id="modal-title">Editar campo</h3>
+              <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+              <div class="field-wrap">
+                <label>ID del campo (sin espacios)</label>
+                <input type="text" id="fe-id" placeholder="ej: nombre" />
+              </div>
+              <div class="field-wrap">
+                <label>Tipo</label>
+                <select id="fe-type">
+                  <option value="text">Texto</option>
+                  <option value="email">Email</option>
+                  <option value="number">Número</option>
+                  <option value="tel">Teléfono</option>
+                  <option value="select">Lista desplegable</option>
+                  <option value="checkbox">Checkbox</option>
+                </select>
+              </div>
+              <div class="field-wrap">
+                <label>Etiqueta (label)</label>
+                <input type="text" id="fe-label" placeholder="ej: Nombre completo" />
+              </div>
+              <div class="field-wrap" id="fe-placeholder-wrap">
+                <label>Placeholder</label>
+                <input type="text" id="fe-placeholder" placeholder="ej: Juan García" />
+              </div>
+              <div class="field-wrap" id="fe-min-wrap">
+                <label>Valor mínimo</label>
+                <input type="number" id="fe-min" />
+              </div>
+              <div class="field-wrap" id="fe-options-wrap" style="display:none">
+                <label>Opciones (una por línea, formato: <code>valor|Etiqueta</code>)</label>
+                <textarea id="fe-options" rows="5" placeholder="principiante|Principiante (menos de 1 año)&#10;intermedio|Intermedio (1-3 años)"></textarea>
+              </div>
+              <div class="field-wrap checkbox-row">
+                <input type="checkbox" id="fe-required" />
+                <label for="fe-required">Campo obligatorio</label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-secondary" id="modal-cancel">Cancelar</button>
+              <button class="btn-primary" id="modal-save">Guardar campo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: CONFIGURACIÓN ═══ -->
+    <section class="panel" id="panel-configuracion">
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button class="btn-primary" id="save-config">Guardar configuración</button>
+        </div>
+        <div class="config-sections" id="config-sections">
+          <!-- populated by admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PANEL: RESPUESTAS ═══ -->
+    <section class="panel" id="panel-respuestas">
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button class="btn-secondary" id="export-csv">↓ Exportar CSV</button>
+          <button class="btn-secondary" id="refresh-responses">↺ Actualizar</button>
+        </div>
+        <div id="responses-stats" class="resp-stats"></div>
+        <div class="table-wrap" id="responses-table-wrap">
+          <p class="empty-state">Cargando respuestas...</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
